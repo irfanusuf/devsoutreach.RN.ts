@@ -13,6 +13,7 @@ import Home from './screens/Home';
 import Camera from './screens/Camera';
 import SignUp from './screens/Signup';
 import Snake from './screens/Snake';
+import Login from './screens/SignIn';
 
 
 
@@ -21,6 +22,7 @@ export type RootStackParamList = {
   Snake: undefined;
   Camera: undefined;
   SignUp: undefined;
+  Login : undefined
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -36,6 +38,7 @@ function App() {
         <Stack.Screen name="Snake" component={Snake} />
         <Stack.Screen name="Camera" component={Camera} />
         <Stack.Screen name="SignUp" component={SignUp} />
+         <Stack.Screen name="Login" component={Login} />
       </Stack.Navigator>
     </NavigationContainer>
 

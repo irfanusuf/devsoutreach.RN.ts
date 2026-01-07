@@ -9,6 +9,7 @@ export default function HomeScreen({ navigation }: Props) {
   return (
     <View style={styles.container}>
       <Button title="Go to camera" onPress={() => navigation.navigate('Camera')} />
+        <Button title="Go to SignUP" onPress={() => navigation.navigate("SignUp")} />
     </View>
   );
 }

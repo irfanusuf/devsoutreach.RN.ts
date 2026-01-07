@@ -1,40 +1,66 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { Card, CardHeader } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
-import axios from 'axios';
 import { Button } from '../components/ui/Button';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../App';
-
-
+import axiosInstance from '../utils/axiosInstance';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SignUp'>;
 
-export default function SignUp({navigation} : Props) {
-
-
-
+export default function SignUp({ navigation }: Props) {
   const [username, setusername] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
 
+  const [loading, setLoading] = useState<boolean>(false);
+
   const handleSignup = async () => {
-    const formData = { username, email, password };
+    if (loading) return;
+    try {
+      setLoading(true);
+      const formData = {
+        username,
+        email,
+        password,
+      };
 
+      const res = await axiosInstance.post('/user/register', formData, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        timeout: 10000,
+      });
 
-    if(formData.username === "irfanusuf33"){
-        navigation.navigate("Snake")
-        console.log("Logging In ..." , formData.username)
+      if (res.status === 200 || res.status === 201) {
+        console.log('Logging In...', formData.username);
+
+        // ✅ success toast / alert
+        Alert.alert('Success', 'Signup successful! Logging in...');
+
+        setTimeout(() => {
+          navigation.navigate('Snake');
+        }, 3000);
+      }
+    } catch (error: any) {
+      console.error('Signup Error:', error);
+
+      if (error.response) {
+        // Backend returned error
+        Alert.alert(
+          'Signup Failed',
+          error.response.data?.message || 'Something went wrong',
+        );
+      } else if (error.request) {
+        // Network issue
+        Alert.alert('Network Error', 'Please check your internet connection');
+      } else {
+        Alert.alert('Error', 'Unexpected error occurred');
+      }
+    } finally {
+      setLoading(false);
     }
-
-    // const res = await axios.post('/user/register', formData);
-
-    // if (res.status === 200) {
-    //   return true;
-    // } else {
-    //   return false;
-    // }
   };
 
   return (
@@ -64,6 +90,18 @@ export default function SignUp({navigation} : Props) {
             onChangeText={text => setPassword(text)}
             secureTextEntry={true}
           />
+
+          <Text>
+            {' '}
+            If already an account{' '}
+            <Text
+              onPress={() => {
+                navigation.navigate('Login');
+              }}
+            >
+              Login Here{' '}
+            </Text>{' '}
+          </Text>
 
           <Button size="sm" text="Sign Up" onPress={handleSignup} />
         </View>

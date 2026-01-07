@@ -5,8 +5,8 @@ import { RootStackParamList } from '../App';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Snake'>;
 
-const CELL_SIZE = 20;
-const BOARD_SIZE = 15;
+const CELL_SIZE = 12;
+const BOARD_SIZE = 30;
 
 type Position = { x: number; y: number };
 type Direction = 'UP' | 'DOWN' | 'LEFT' | 'RIGHT';
@@ -18,7 +18,7 @@ export default function Snake({ navigation }: Props) {
   const [gameOver, setGameOver] = useState(false);
   const moveInterval = useRef<NodeJS.Timeout | null>(null);
 
-  // Generate random food NOT on snake
+  // Generate random food NOT on snake // need some Work
   const generateFood = (snakePositions: Position[]): Position => {
     let newFood: Position;
     do {
@@ -26,7 +26,9 @@ export default function Snake({ navigation }: Props) {
         x: Math.floor(Math.random() * BOARD_SIZE),
         y: Math.floor(Math.random() * BOARD_SIZE),
       };
-    } while (snakePositions.some(pos => pos.x === newFood.x && pos.y === newFood.y));
+    } while (
+      snakePositions.some(pos => pos.x === newFood.x && pos.y === newFood.y)
+    );
     return newFood;
   };
 
@@ -66,7 +68,11 @@ export default function Snake({ navigation }: Props) {
       }
 
       // Check self collision
-      if (prevSnake.some(segment => segment.x === newHead.x && segment.y === newHead.y)) {
+      if (
+        prevSnake.some(
+          segment => segment.x === newHead.x && segment.y === newHead.y,
+        )
+      ) {
         setGameOver(true);
         if (moveInterval.current) clearInterval(moveInterval.current);
         return prevSnake;
@@ -131,51 +137,44 @@ export default function Snake({ navigation }: Props) {
               isSnake && styles.snakeCell,
               isFood && styles.foodCell,
             ]}
-          />
+          />,
         );
       }
       rows.push(
         <View key={`row-${y}`} style={styles.row}>
           {cells}
-        </View>
+        </View>,
       );
     }
     return rows;
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Snake Game</Text>
-      <View style={styles.board}>{renderBoard()}</View>
+    <>
+      <View style={styles.container}>
+        <Text style={styles.title}>Snake Game</Text>
 
-      {gameOver && (
-        <View style={styles.gameOverContainer}>
-          <Text style={styles.gameOverText}>Game Over!</Text>
-          <Button title="Restart" onPress={restartGame} />
-        </View>
-      )}
+        <View style={styles.board}>{renderBoard()}</View>
 
-      {/* Plus-shaped controls */}
+        {gameOver && (
+          <View style={styles.gameOverContainer}>
+            <Text style={styles.gameOverText}>Game Over!</Text>
+            <Button title="Restart" onPress={restartGame} />
+          </View>
+        )}
+
+      </View>
+
       <View style={styles.controls}>
-        <View style={styles.controlRow}>
-
-
-         
-
-
           <TouchableOpacity
             onPress={() => changeDirection('UP')}
             style={styles.controlButton}
           >
             <Text style={styles.controlText}>↑</Text>
           </TouchableOpacity>
-         
+      
 
-
-
-        </View>
-
-        <View style={[styles.controlRow, { justifyContent: 'space-between' }]}>
+        <View style={styles.controlRow}>
           <TouchableOpacity
             onPress={() => changeDirection('LEFT')}
             style={styles.controlButton}
@@ -189,30 +188,26 @@ export default function Snake({ navigation }: Props) {
           >
             <Text style={styles.controlText}>→</Text>
           </TouchableOpacity>
-
         </View>
 
-
-        <View>
-
-
-
-          <TouchableOpacity
-            onPress={() => changeDirection('DOWN')}
-            style={styles.controlButton}
-          >
-            <Text style={styles.controlText}>↓</Text>
-          </TouchableOpacity>
-        </View>
-
-
+        <TouchableOpacity
+          onPress={() => changeDirection('DOWN')}
+          style={styles.controlButton}
+        >
+          <Text style={styles.controlText}>↓</Text>
+        </TouchableOpacity>
       </View>
-    </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, paddingTop: 40, alignItems: 'center', backgroundColor: '#222' },
+  container: {
+    flex: 1,
+    paddingTop: 40,
+    alignItems: 'center',
+    backgroundColor: '#222',
+  },
   title: { fontSize: 28, fontWeight: 'bold', color: 'white', marginBottom: 20 },
   board: {
     backgroundColor: '#333',
@@ -235,14 +230,18 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
   },
   controls: {
-    marginTop: 30,
-    width: CELL_SIZE * 6,
+    marginVertical: 30,
+    width: CELL_SIZE * 16,
+    margin : "auto",
+    display : "flex",
+    justifyContent : "center",
+    alignItems : "center",
   },
   controlRow: {
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+    justifyContent: 'space-between',
     marginVertical: 5,
-    width: 200
+    width: 180,
   },
   controlButton: {
     backgroundColor: '#555',
@@ -250,8 +249,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     width: 60,
     alignItems: 'center',
-    margin: 10
   },
+
   controlText: {
     color: 'white',
     fontWeight: 'bold',
