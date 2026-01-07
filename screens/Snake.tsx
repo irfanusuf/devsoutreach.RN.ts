@@ -3,7 +3,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, StyleSheet, Button, TouchableOpacity } from 'react-native';
 import { RootStackParamList } from '../App';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Details'>;
+type Props = NativeStackScreenProps<RootStackParamList, 'Snake'>;
 
 const CELL_SIZE = 20;
 const BOARD_SIZE = 15;
@@ -11,7 +11,7 @@ const BOARD_SIZE = 15;
 type Position = { x: number; y: number };
 type Direction = 'UP' | 'DOWN' | 'LEFT' | 'RIGHT';
 
-export default function DetailsScreen({ navigation }: Props) {
+export default function Snake({ navigation }: Props) {
   const [snake, setSnake] = useState<Position[]>([{ x: 7, y: 7 }]);
   const [food, setFood] = useState<Position>({ x: 3, y: 3 });
   const [direction, setDirection] = useState<Direction>('RIGHT');

@@ -1,38 +1,45 @@
 
-import { StatusBar, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import React from 'react';
+import {
+  StatusBar,
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
+} from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import HomeScreen from './screens/HomeScreen';
-import DetailsScreen from './screens/DetailsScreen';
-import CameraCapture from './screens/CameraCapture';
-
+import Home from './screens/Home';
+import Camera from './screens/Camera';
+import SignUp from './screens/Signup';
+import Snake from './screens/Snake';
 
 
 
 export type RootStackParamList = {
   Home: undefined;
-  Details: undefined;
-  Camera : undefined
+  Snake: undefined;
+  Camera: undefined;
+  SignUp: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
-
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-
-
     <NavigationContainer>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <Stack.Navigator initialRouteName="Home">
-        <Stack.Screen name="Home" component={HomeScreen} />
-        <Stack.Screen name="Details" component={DetailsScreen} />
-         <Stack.Screen name="Camera" component={CameraCapture} />
+      <Stack.Navigator initialRouteName="SignUp">
+        <Stack.Screen name="Home" component={Home} />
+        <Stack.Screen name="Snake" component={Snake} />
+        <Stack.Screen name="Camera" component={Camera} />
+        <Stack.Screen name="SignUp" component={SignUp} />
       </Stack.Navigator>
     </NavigationContainer>
-  );
+
+  )
 }
 
 const styles = StyleSheet.create({

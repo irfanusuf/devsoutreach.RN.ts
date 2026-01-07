@@ -8,7 +8,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 export default function HomeScreen({ navigation }: Props) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Home Screen heelo</Text>
       <Button title="Go to camera" onPress={() => navigation.navigate('Camera')} />
     </View>
   );
