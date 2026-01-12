@@ -14,7 +14,7 @@ interface ButtonProps {
 
 /* ------------------ Component ------------------ */
 
-export function Button({
+export function ThemedButton({
   variant = "default",
   size = "md",
   text,
